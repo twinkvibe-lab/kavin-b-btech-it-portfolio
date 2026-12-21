@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavin B — B.Tech IT Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll-Scrubbed Video Background -->
+  <video id="bg-scroll-video" src="assets/bg-video.mp4" muted playsinline preload="auto"></video>
+  <!-- Three.js Cinematic 3D Background Canvas -->
+  <canvas id="bg-3d-canvas"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-dot">K</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="active">Home</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-status">
+      <span class="pulse-dot"></span>
+      <span>B.TECH IT · DSU TRICHY</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="portrait-frame figma-box">
+        <span class="cursor-pill pill-cyan" style="--delay: 0.4s;">3D Subject</span>
+        <span class="cursor-pill pill-amber" style="--delay: 0.7s;">DSU Trichy</span>
+        <img src="assets/kavin-cutout.png" alt="Kavin B" class="hero-portrait" />
+      </div>
+      <div class="hero-bg-word" aria-hidden="true">PORTFOLIO</div>
+
+      <div class="hero-grid">
+        <div class="hero-left figma-box">
+          <span class="cursor-pill pill-orange" style="--delay: 0.2s;">Kavin B</span>
+          <p class="hero-eyebrow" data-typewriter="Hello, I'm"></p>
+          <h1 class="hero-name" data-typewriter="KAVIN B."></h1>
+          <h2 class="hero-role" data-typewriter="B.TECH IT UNDERGRADUATE &amp; AI / CLOUD BUILDER"></h2>
+          <p class="hero-bio">
+            Currently pursuing my undergraduate degree in <strong>B.Tech Information Technology</strong> at
+            <strong>Dhanalakshmi Srinivasan University, Trichy</strong>. I explore cloud computing, artificial
+            intelligence, generative AI, and cybersecurity—turning foundational knowledge into real-world
+            technical capabilities.
+          </p>
+          <div class="hero-actions">
+            <a href="#certificates" class="btn-primary">VIEW CERTIFICATES →</a>
+          </div>
+          <div class="hero-meta">
+            <span>BASED IN TRICHY, INDIA</span>
+            <span>·</span>
+            <span>DSU B.TECH IT</span>
+          </div>
+        </div>
+
+        <div class="hero-right-metrics">
+          <div class="metric-item">
+            <span class="metric-num">04</span>
+            <span class="metric-label">CERTIFICATES</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">04</span>
+            <span class="metric-label">CORE DOMAINS</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">IT</span>
+            <span class="metric-label">B.TECH STREAM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="section-pad">
+      <div class="section-header figma-box">
+        <span class="cursor-pill pill-green" style="--delay: 0.2s;">Verified Credentials</span>
+        <span class="section-kicker">CERTIFICATIONS &amp; ABILITIES</span>
+        <h2 class="section-title" data-typewriter="CREDENTIALS THAT SHIP."></h2>
+        <p class="section-sub">
+          Four industry-recognized certifications across Cloud Computing, Artificial Intelligence,
+          Cybersecurity, and Generative AI—each backed by practical capabilities I can apply.
+        </p>
+      </div>
+
+      <div class="cert-grid">
+        <!-- Certificate 01: Microsoft -->
+        <article class="cert-card figma-box">
+          <span class="cursor-pill pill-cyan">Cloud</span>
+          <div class="cert-top">
+            <span class="cert-num">01</span>
+            <span class="cert-issuer">MICROSOFT · DEC 13, 2026</span>
+          </div>
+          <h3 class="cert-title" data-typewriter="DESCRIBE CLOUD COMPUTING"></h3>
+          <p class="cert-desc">
+            Foundational cloud architecture certification covering core cloud concepts, shared
+            responsibility, and modern deployment models.
+          </p>
+          <div class="cert-details">
+            <h4>Core Components</h4>
+            <ul>
+              <li>IaaS, PaaS, and SaaS service models</li>
+              <li>Public, private, and hybrid cloud architectures</li>
+              <li>High availability, scalability, and elasticity</li>
+            </ul>
+            <h4>What I Can Do With This</h4>
+            <p class="ability-text">
+              Evaluate cloud deployment strategies, choose the right compute/storage model for web
+              applications, and design cost-effective, scalable cloud-ready architectures.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span>Cloud</span><span>IaaS/PaaS/SaaS</span><span>Architecture</span>
+          </div>
+        </article>
+
+        <!-- Certificate 02: HP LIFE -->
+        <article class="cert-card figma-box">
+          <span class="cursor-pill pill-orange">AI</span>
+          <div class="cert-top">
+            <span class="cert-num">02</span>
+            <span class="cert-issuer">HP LIFE | HP FOUNDATION · DEC 13, 2026</span>
+          </div>
+          <h3 class="cert-title" data-typewriter="AI FOR BEGINNERS"></h3>
+          <p class="cert-desc">
+            Comprehensive introduction to artificial intelligence, data-driven decision making,
+            business applications, and ethical AI principles.
+          </p>
+          <div class="cert-details">
+            <h4>Core Components</h4>
+            <ul>
+              <li>Key AI concepts, machine learning &amp; automation</li>
+              <li>Role of structured/unstructured data in AI</li>
+              <li>Business use cases &amp; ethical AI implications</li>
+            </ul>
+            <h4>What I Can Do With This</h4>
+            <p class="ability-text">
+              Identify real-world problems suited for AI automation, prepare clean data workflows,
+              and build responsible AI-assisted solutions.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span>Artificial Intelligence</span><span>Data</span><span>AI Ethics</span>
+          </div>
+        </article>
+
+        <!-- Certificate 03: IBM SkillsBuild -->
+        <article class="cert-card figma-box">
+          <span class="cursor-pill pill-amber">Security</span>
+          <div class="cert-top">
+            <span class="cert-num">03</span>
+            <span class="cert-issuer">IBM SKILLSBUILD · DEC 13, 2026</span>
+          </div>
+          <h3 class="cert-title" data-typewriter="GETTING STARTED WITH CYBERSECURITY"></h3>
+          <p class="cert-desc">
+            Industry-backed cybersecurity credential focused on threat landscapes, defense-in-depth,
+            and securing modern digital systems.
+          </p>
+          <div class="cert-details">
+            <h4>Core Components</h4>
+            <ul>
+              <li>Threat actors, malware, and phishing vectors</li>
+              <li>CIA Triad (Confidentiality, Integrity, Availability)</li>
+              <li>Network security, encryption &amp; access control</li>
+            </ul>
+            <h4>What I Can Do With This</h4>
+            <p class="ability-text">
+              Spot common security vulnerabilities, apply secure authentication and data-protection
+              practices, and build safer IT applications from day one.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span>Cybersecurity</span><span>IBM</span><span>Network Defense</span>
+          </div>
+        </article>
+
+        <!-- Certificate 04: Generative AI -->
+        <article class="cert-card figma-box">
+          <span class="cursor-pill pill-green">GenAI</span>
+          <div class="cert-top">
+            <span class="cert-num">04</span>
+            <span class="cert-issuer">DIGITAL COURSE · DEC 13, 2026</span>
+          </div>
+          <h3 class="cert-title" data-typewriter="INTRO TO GENERATIVE AI"></h3>
+          <p class="cert-desc">
+            Focused training on Generative AI—<em>Art of the Possible</em>—exploring foundation
+            models, prompt workflows, and creative/technical applications.
+          </p>
+          <div class="cert-details">
+            <h4>Core Components</h4>
+            <ul>
+              <li>Large Language Models (LLMs) &amp; foundation models</li>
+              <li>Prompt engineering &amp; workflow acceleration</li>
+              <li>Practical GenAI use cases across software &amp; IT</li>
+            </ul>
+            <h4>What I Can Do With This</h4>
+            <p class="ability-text">
+              Leverage generative AI tools to prototype faster, automate repetitive engineering tasks,
+              and integrate smart AI capabilities into modern web projects.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span>Generative AI</span><span>LLMs</span><span>Prompting</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECH MARQUEE -->
+    <section class="marquee-section" aria-label="Core Domains">
+      <div class="marquee-label">DOMAINS I BUILD IN</div>
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>Cloud Computing</span><span>·</span>
+          <span>Artificial Intelligence</span><span>·</span>
+          <span>Cybersecurity</span><span>·</span>
+          <span>Generative AI</span><span>·</span>
+          <span>Information Technology</span><span>·</span>
+          <span>Web Development</span><span>·</span>
+          <span>Cloud Computing</span><span>·</span>
+          <span>Artificial Intelligence</span><span>·</span>
+          <span>Cybersecurity</span><span>·</span>
+          <span>Generative AI</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK RECORD / CAPABILITIES -->
+    <section id="capabilities" class="section-pad">
+      <div class="track-grid">
+        <div class="track-left figma-box">
+          <span class="cursor-pill pill-orange">Track Record</span>
+          <span class="section-kicker">MILESTONES</span>
+          <h2 class="section-title" data-typewriter="LEARNING FAST. BUILDING REAL."></h2>
+          <div class="giant-stat">04.</div>
+          <p class="section-sub">
+            Verified certifications completed in Cloud, AI, Cybersecurity, and GenAI alongside my
+            B.Tech IT coursework.
+          </p>
+        </div>
+
+        <div class="track-right">
+          <div class="timeline-row">
+            <span class="tl-title">B.Tech Information Technology</span>
+            <span class="tl-badge">DSU TRICHY</span>
+          </div>
+          <div class="timeline-row">
+            <span class="tl-title">Microsoft Cloud Computing</span>
+            <span class="tl-badge">CERTIFIED</span>
+          </div>
+          <div class="timeline-row">
+            <span class="tl-title">IBM SkillsBuild Cybersecurity</span>
+            <span class="tl-badge">CERTIFIED</span>
+          </div>
+          <div class="timeline-row">
+            <span class="tl-title">HP LIFE AI for Beginners</span>
+            <span class="tl-badge">CERTIFIED</span>
+          </div>
+          <div class="timeline-row">
+            <span class="tl-title">Generative AI — Art of the Possible</span>
+            <span class="tl-badge accent">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-pad">
+      <div class="about-header figma-box">
+        <span class="cursor-pill pill-cyan">About Kavin</span>
+        <span class="section-kicker">ABOUT ME</span>
+        <h2 class="section-title" data-typewriter="NOT JUST THEORY. SKILLS THAT SHIP."></h2>
+      </div>
+
+      <div class="about-columns">
+        <div class="about-card">
+          <h3>Education</h3>
+          <p class="edu-degree">B.Tech — Information Technology</p>
+          <p class="edu-school">Dhanalakshmi Srinivasan University, Trichy</p>
+          <p class="edu-desc">
+            Building a strong engineering foundation in software systems, networking, databases,
+            cloud infrastructure, and modern AI workflows.
+          </p>
+          <p class="edu-degree" style="margin-top: 14px;">Higher Secondary Schooling</p>
+          <p class="edu-school">Cheran Matric Higher Secondary School, Vennamalai, Karur</p>
+        </div>
+
+        <div class="about-card">
+          <h3>How I Work &amp; Beyond Code</h3>
+          <ul class="principles-list">
+            <li><strong>Learn by building:</strong> Turning every certification into hands-on practice.</li>
+            <li><strong>Security-first mindset:</strong> Applying cybersecurity fundamentals to every project.</li>
+            <li><strong>AI-augmented speed:</strong> Using Generative AI responsibly to ship cleaner work faster.</li>
+            <li><strong>Hobby:</strong> Listening to music &amp; songs to stay creative and focused.</li>
+          </ul>
+        </div>
+
+        <div class="quote-card">
+          <p>"UNDERSTAND THE SYSTEM, SECURE THE FOUNDATION, AND USE AI TO BUILD WHAT MATTERS."</p>
+          <span>— KAVIN B.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer style="text-align: center; padding: 48px 20px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted);">
+    <div style="color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em; margin-bottom: 14px;">CONTACT</div>
+    <a href="https://www.instagram.com/kavin_67___/" target="_blank" rel="noopener noreferrer" style="display: inline-block; color: #fff; text-decoration: none; border: 1px solid var(--accent); padding: 10px 22px; border-radius: 999px;">
+      INSTAGRAM @kavin_67___ ↗
+    </a>
+  </footer>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
