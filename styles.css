@@ -610,6 +610,8 @@ main, header, .floating-bar {
   }
   .hero-section {
     padding: 100px 20px 60px;
+    flex-direction: column;
+    align-items: stretch;
   }
   .section-pad {
     padding: 60px 20px;
