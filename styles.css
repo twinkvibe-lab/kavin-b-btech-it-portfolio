@@ -194,12 +194,13 @@ main, header, .floating-bar {
 
 .hero-grid {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 1fr auto;
+  grid-template-columns: minmax(0, 620px) auto;
+  justify-content: space-between;
   gap: 36px;
   align-items: center;
 }
