@@ -177,3 +177,49 @@ if (bgVideo) {
     bgVideo.addEventListener('loadedmetadata', initScrollScrub);
   }
 }
+
+// 5. Secure Contact Form (100% Free via FormSubmit.co, Honeypot + Cooldown)
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+if (contactForm && formStatus) {
+  let lastSent = 0;
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const honey = contactForm.querySelector('input[name="_honey"]').value;
+    if (honey) return; // Bot trapped
+
+    const now = Date.now();
+    if (now - lastSent < 15000) {
+      formStatus.style.color = '#fbbf24';
+      formStatus.textContent = 'Please wait a few seconds before sending another message.';
+      return;
+    }
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    formStatus.style.color = '#9a9a9a';
+    formStatus.textContent = 'Transmitting securely...';
+
+    try {
+      const formData = new FormData(contactForm);
+      const res = await fetch('https://formsubmit.co/ajax/twinkvibe@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      if (res.ok) {
+        lastSent = Date.now();
+        formStatus.style.color = '#4ade80';
+        formStatus.textContent = 'Message transmitted! Check your email to activate on first use.';
+        contactForm.reset();
+      } else {
+        throw new Error('Failed');
+      }
+    } catch {
+      formStatus.style.color = '#ff4500';
+      formStatus.textContent = 'Could not send right now. Please try again.';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
