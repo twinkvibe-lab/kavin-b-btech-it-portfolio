@@ -649,13 +649,23 @@ main, header, .floating-bar {
 }
 
 .spider-card {
-  margin-top: 32px;
   background: rgba(17, 17, 17, 0.9);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 720px;
+}
+
+.tools-card {
+  background-color: rgba(17, 17, 17, 0.92);
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 @media (max-width: 960px) {
