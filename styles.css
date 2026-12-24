@@ -388,18 +388,32 @@ main, header, .floating-bar {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 18px;
-  height: 24px;
-  border-radius: 50% 50% 45% 45%;
+  width: 22px;
+  height: 28px;
+  border-radius: 45% 45% 40% 40% / 35% 35% 55% 55%;
   transform-origin: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  overflow: hidden;
 }
 
-.stone-space   { background: #38bdf8; box-shadow: 0 0 18px #38bdf8; transform: translate(-50%, -50%) rotate(0deg) translateY(-48px); }
-.stone-mind    { background: #facc15; box-shadow: 0 0 18px #facc15; transform: translate(-50%, -50%) rotate(60deg) translateY(-48px); }
-.stone-reality { background: #ef4444; box-shadow: 0 0 18px #ef4444; transform: translate(-50%, -50%) rotate(120deg) translateY(-48px); }
-.stone-power   { background: #a855f7; box-shadow: 0 0 18px #a855f7; transform: translate(-50%, -50%) rotate(180deg) translateY(-48px); }
-.stone-time    { background: #22c55e; box-shadow: 0 0 18px #22c55e; transform: translate(-50%, -50%) rotate(240deg) translateY(-48px); }
-.stone-soul    { background: #f97316; box-shadow: 0 0 18px #f97316; transform: translate(-50%, -50%) rotate(300deg) translateY(-48px); }
+.stone::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 8px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  transform: rotate(-18deg);
+}
+
+.stone-space   { background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 40%, #0369a1 85%, #082f49 100%); box-shadow: 0 0 22px #38bdf8, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(0deg) translateY(-50px); }
+.stone-mind    { background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #facc15 40%, #a16207 85%, #422006 100%); box-shadow: 0 0 22px #facc15, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(60deg) translateY(-50px); }
+.stone-reality { background: radial-gradient(circle at 35% 30%, #fee2e2 0%, #ef4444 40%, #991b1b 85%, #450a0a 100%); box-shadow: 0 0 22px #ef4444, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(120deg) translateY(-50px); }
+.stone-power   { background: radial-gradient(circle at 35% 30%, #f3e8ff 0%, #a855f7 40%, #6b21a8 85%, #3b0764 100%); box-shadow: 0 0 22px #a855f7, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(180deg) translateY(-50px); }
+.stone-time    { background: radial-gradient(circle at 35% 30%, #dcfce7 0%, #22c55e 40%, #15803d 85%, #052e16 100%); box-shadow: 0 0 22px #22c55e, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(240deg) translateY(-50px); }
+.stone-soul    { background: radial-gradient(circle at 35% 30%, #ffedd5 0%, #f97316 40%, #c2410c 85%, #431407 100%); box-shadow: 0 0 22px #f97316, inset 0 -4px 8px rgba(0,0,0,0.6); transform: translate(-50%, -50%) rotate(300deg) translateY(-50px); }
 
 .spiral-gallery .cert-card {
   position: absolute;
