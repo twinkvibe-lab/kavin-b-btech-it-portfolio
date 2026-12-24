@@ -338,3 +338,70 @@ if (spiralGallery) {
   }
   animateSpiral();
 }
+
+// 7. Particle-Assembly Intro for Hero Portrait
+const pIntroCanvas = document.getElementById('particle-intro-canvas');
+const heroImg = document.querySelector('.hero-portrait');
+if (pIntroCanvas && heroImg) {
+  const pCtx = pIntroCanvas.getContext('2d');
+  const startParticleIntro = () => {
+    const w = (pIntroCanvas.width = heroImg.clientWidth || 380);
+    const h = (pIntroCanvas.height = heroImg.clientHeight || 480);
+
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const oCtx = off.getContext('2d');
+    oCtx.drawImage(heroImg, 0, 0, w, h);
+
+    const data = oCtx.getImageData(0, 0, w, h).data;
+    const particles = [];
+    const step = 6;
+    for (let y = 0; y < h; y += step) {
+      for (let x = 0; x < w; x += step) {
+        const idx = (y * w + x) * 4;
+        if (data[idx + 3] > 80) {
+          particles.push({
+            tx: x,
+            ty: y,
+            x: x + (Math.random() - 0.5) * w * 2.2,
+            y: y + (Math.random() - 0.5) * h * 2.2,
+            color: `rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`,
+          });
+        }
+      }
+    }
+
+    heroImg.style.opacity = '0';
+    heroImg.style.transition = 'opacity 0.9s ease';
+    let frame = 0;
+
+    function tick() {
+      frame++;
+      pCtx.clearRect(0, 0, w, h);
+      let settled = 0;
+      const ease = frame < 35 ? 0.14 : 0.22;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += (p.tx - p.x) * ease;
+        p.y += (p.ty - p.y) * ease;
+        if (Math.abs(p.tx - p.x) < 1.2 && Math.abs(p.ty - p.y) < 1.2) settled++;
+        pCtx.fillStyle = p.color;
+        pCtx.fillRect(p.x, p.y, 2.5, 2.5);
+      }
+
+      if (settled > particles.length * 0.85 || frame > 95) {
+        heroImg.style.opacity = '1';
+        pIntroCanvas.style.opacity = '0';
+        setTimeout(() => pIntroCanvas.remove(), 900);
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  };
+
+  if (heroImg.complete && heroImg.naturalWidth > 0) startParticleIntro();
+  else heroImg.addEventListener('load', startParticleIntro);
+}
