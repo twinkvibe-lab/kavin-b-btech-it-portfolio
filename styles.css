@@ -830,6 +830,13 @@ main, header, .floating-bar {
 }
 
 @media (max-width: 960px) {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  .spiral-gallery {
+    overflow-x: hidden;
+  }
   .top-nav {
     padding: 14px 20px;
   }
