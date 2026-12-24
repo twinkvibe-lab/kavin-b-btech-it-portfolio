@@ -233,15 +233,22 @@ if (spiralGallery) {
   let focusedIndex = -1;
 
   cards.forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => {
+    const focusCard = () => {
       paused = true;
       focusedIndex = idx;
+      cards.forEach((c) => c.classList.remove('is-focused'));
       card.classList.add('is-focused');
-    });
-    card.addEventListener('mouseleave', () => {
+    };
+    const unfocusCard = () => {
       paused = false;
       focusedIndex = -1;
       card.classList.remove('is-focused');
+    };
+    card.addEventListener('mouseenter', focusCard);
+    card.addEventListener('mouseleave', unfocusCard);
+    card.addEventListener('click', () => {
+      if (focusedIndex === idx) unfocusCard();
+      else focusCard();
     });
   });
 

@@ -352,19 +352,22 @@ main, header, .floating-bar {
 .spiral-gallery {
   position: relative;
   display: block;
-  min-height: 540px;
+  width: 100%;
+  min-height: 560px;
   perspective: 1400px;
   margin-top: 40px;
+  overflow: hidden;
 }
 
 .spiral-gallery .cert-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(420px, 86vw);
+  width: min(380px, 84vw);
   margin: 0;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease, opacity 0.3s ease;
-  will-change: transform;
+  opacity: 1;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform, opacity;
 }
 
 .spiral-gallery .cert-card.is-focused {
