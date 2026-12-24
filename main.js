@@ -238,7 +238,7 @@ if (spiralGallery) {
   let isDragging = false;
   let startX = 0;
 
-  // Horizontal drag rotation
+  // Horizontal drag rotation (mouse + touch)
   spiralGallery.addEventListener('mousedown', (e) => {
     isDragging = true;
     startX = e.clientX;
@@ -253,18 +253,24 @@ if (spiralGallery) {
     isDragging = false;
   });
 
-  // Hover focus & click for full-screen preview
-  cards.forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => {
-      paused = true;
-      focusedIndex = idx;
-      card.classList.add('is-focused');
-    });
-    card.addEventListener('mouseleave', () => {
-      paused = false;
-      focusedIndex = -1;
-      card.classList.remove('is-focused');
-    });
+  spiralGallery.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  spiralGallery.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const dx = e.touches[0].clientX - startX;
+    startX = e.touches[0].clientX;
+    angleDeg += dx * 0.45;
+  }, { passive: true });
+  spiralGallery.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+
+  // Hover orange glow & click for full-screen preview (spiral keeps rotating)
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => card.classList.add('is-focused'));
+    card.addEventListener('mouseleave', () => card.classList.remove('is-focused'));
     card.addEventListener('click', () => {
       if (certModal && certModalBody) {
         certModalBody.innerHTML = card.innerHTML;
@@ -337,6 +343,7 @@ if (spiralGallery) {
 
       card.style.zIndex = String(Math.round((depth + 1) * 15));
       card.style.opacity = opacity.toFixed(2);
+      card.style.pointerEvents = depth > 0.25 ? 'auto' : 'none';
       card.style.transform = `translate(-50%, -50%) translateY(${yOffset.toFixed(1)}px) rotateY(${itemAngle.toFixed(2)}deg) translateZ(${radiusZ}px)`;
     });
   }

@@ -370,13 +370,17 @@ main, header, .floating-bar {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
   font-size: clamp(2rem, 4vw, 3.2rem);
-  color: rgba(255, 69, 0, 0.85);
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 24px rgba(255, 69, 0, 0.45);
+  background: linear-gradient(135deg, #ffffff 0%, #ff4500 60%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.12em;
+  filter: drop-shadow(0 0 22px rgba(255, 69, 0, 0.55));
   pointer-events: none;
   z-index: 5;
+  white-space: nowrap;
 }
 
 .spiral-gallery .cert-card {
