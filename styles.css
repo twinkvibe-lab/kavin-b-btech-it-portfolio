@@ -389,15 +389,14 @@ main, header, .floating-bar {
   left: 50%;
   width: min(360px, 78vw);
   aspect-ratio: 1 / 1;
-  padding: 18px;
+  padding: 20px;
   gap: 8px;
   margin: 0;
   opacity: 1;
-  overflow: hidden;
+  overflow: visible;
   transform-style: preserve-3d;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
   will-change: transform, opacity;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 69, 0, 0.35);
 }
 
 .spiral-gallery .cert-card .cert-title {
