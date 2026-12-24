@@ -312,7 +312,7 @@ if (spiralGallery) {
     spiralGallery.style.minHeight = '580px';
 
     if (!paused && !isDragging) {
-      angleDeg += 0.25;
+      angleDeg += 0.55;
     }
 
     const total = cards.length;
