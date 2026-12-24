@@ -301,28 +301,16 @@ if (spiralGallery) {
 
   function animateSpiral() {
     requestAnimationFrame(animateSpiral);
-    if (window.innerWidth <= 960) {
-      cards.forEach((card) => {
-        card.style.position = 'relative';
-        card.style.top = 'auto';
-        card.style.left = 'auto';
-        card.style.transform = '';
-        card.style.opacity = '1';
-      });
-      spiralGallery.style.minHeight = 'auto';
-      spiralGallery.style.display = 'grid';
-      return;
-    }
 
     spiralGallery.style.display = 'block';
-    spiralGallery.style.minHeight = '580px';
+    spiralGallery.style.minHeight = window.innerWidth <= 640 ? '480px' : '580px';
 
     if (!paused && !isDragging) {
       angleDeg += 0.55;
     }
 
     const total = cards.length;
-    const radiusZ = 280;
+    const radiusZ = window.innerWidth <= 640 ? 150 : window.innerWidth <= 960 ? 210 : 280;
 
     cards.forEach((card, i) => {
       card.style.position = 'absolute';
