@@ -223,3 +223,76 @@ if (contactForm && formStatus) {
     }
   });
 }
+
+// 6. 3D Rolling Spiral Gallery for Certificates (Pauses & focuses on hover)
+const spiralGallery = document.querySelector('.spiral-gallery');
+if (spiralGallery) {
+  const cards = Array.from(spiralGallery.querySelectorAll('.cert-card'));
+  let angle = 0;
+  let paused = false;
+  let focusedIndex = -1;
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('mouseenter', () => {
+      paused = true;
+      focusedIndex = idx;
+      card.classList.add('is-focused');
+    });
+    card.addEventListener('mouseleave', () => {
+      paused = false;
+      focusedIndex = -1;
+      card.classList.remove('is-focused');
+    });
+  });
+
+  function animateSpiral() {
+    requestAnimationFrame(animateSpiral);
+    if (window.innerWidth <= 960) {
+      cards.forEach((card) => {
+        card.style.position = 'relative';
+        card.style.top = 'auto';
+        card.style.left = 'auto';
+        card.style.transform = '';
+        card.style.opacity = '1';
+      });
+      spiralGallery.style.minHeight = 'auto';
+      spiralGallery.style.display = 'grid';
+      return;
+    }
+
+    spiralGallery.style.display = 'block';
+    spiralGallery.style.minHeight = '560px';
+
+    if (!paused) {
+      angle += 0.006;
+    }
+
+    const total = cards.length;
+    const radiusX = Math.min(window.innerWidth * 0.26, 340);
+    const radiusZ = 210;
+
+    cards.forEach((card, i) => {
+      card.style.position = 'absolute';
+      card.style.top = '50%';
+      card.style.left = '50%';
+
+      if (i === focusedIndex) {
+        card.style.transform = 'translate(-50%, -50%) translate3d(0px, 0px, 260px) scale(1.06)';
+        card.style.opacity = '1';
+        return;
+      }
+
+      const theta = angle + (i * Math.PI * 2) / total;
+      const x = Math.sin(theta) * radiusX;
+      const z = Math.cos(theta) * radiusZ;
+      const y = Math.sin(theta * 2) * 32;
+      const scale = 0.72 + ((z + radiusZ) / (2 * radiusZ)) * 0.28;
+      const opacity = 0.45 + ((z + radiusZ) / (2 * radiusZ)) * 0.55;
+
+      card.style.zIndex = String(Math.round(z + radiusZ));
+      card.style.opacity = opacity.toFixed(2);
+      card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+    });
+  }
+  animateSpiral();
+}
