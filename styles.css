@@ -348,6 +348,39 @@ main, header, .floating-bar {
   gap: 28px;
 }
 
+/* Spiral Gallery Theme for Certificates */
+.spiral-gallery {
+  perspective: 1200px;
+  gap: 36px;
+  padding: 24px 0 40px;
+}
+
+.spiral-gallery .cert-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.spiral-gallery .cert-card:nth-child(1) {
+  transform: rotate(-2.2deg) translateY(-10px);
+}
+
+.spiral-gallery .cert-card:nth-child(2) {
+  transform: rotate(2.4deg) translateY(22px);
+}
+
+.spiral-gallery .cert-card:nth-child(3) {
+  transform: rotate(1.8deg) translateY(-6px);
+}
+
+.spiral-gallery .cert-card:nth-child(4) {
+  transform: rotate(-2.5deg) translateY(26px);
+}
+
+.spiral-gallery .cert-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  z-index: 10;
+  box-shadow: 0 20px 44px rgba(255, 69, 0, 0.22);
+}
+
 .cert-card {
   background: rgba(17, 17, 17, 0.85);
   border-radius: 6px;
