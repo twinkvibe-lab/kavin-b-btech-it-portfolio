@@ -329,10 +329,11 @@ if (spiralGallery) {
       const yOffset = Math.sin(rad * 2) * 28;
       const opacity = focusedIndex !== -1 ? 0.35 : 0.45 + ((depth + 1) / 2) * 0.55;
 
+      const tiltX = Math.sin(rad) * 8;
       card.style.zIndex = String(Math.round((depth + 1) * 15));
       card.style.opacity = opacity.toFixed(2);
       card.style.pointerEvents = depth > 0.25 ? 'auto' : 'none';
-      card.style.transform = `translate(-50%, -50%) translateY(${yOffset.toFixed(1)}px) rotateY(${itemAngle.toFixed(2)}deg) translateZ(${radiusZ}px)`;
+      card.style.transform = `translate(-50%, -50%) translateY(${yOffset.toFixed(1)}px) rotateX(${tiltX.toFixed(1)}deg) rotateY(${itemAngle.toFixed(2)}deg) translateZ(${radiusZ}px)`;
     });
   }
   animateSpiral();

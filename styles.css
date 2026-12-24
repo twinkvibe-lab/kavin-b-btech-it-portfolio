@@ -353,10 +353,10 @@ main, header, .floating-bar {
   position: relative;
   display: block;
   width: 100%;
-  min-height: 580px;
+  min-height: 620px;
   perspective: 1400px;
   margin-top: 40px;
-  overflow: hidden;
+  overflow: visible;
   cursor: grab;
   user-select: none;
 }
