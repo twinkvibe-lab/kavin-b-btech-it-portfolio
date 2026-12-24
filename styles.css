@@ -387,16 +387,36 @@ main, header, .floating-bar {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(360px, 78vw);
+  width: min(350px, 76vw);
   aspect-ratio: 1 / 1;
   padding: 20px;
   gap: 8px;
   margin: 0;
   opacity: 1;
   overflow: visible;
+  background: linear-gradient(145deg, #6b0f26 0%, #3d0715 65%, #22030b 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
   transform-style: preserve-3d;
   will-change: transform, opacity;
-  border: 1px solid rgba(255, 69, 0, 0.35);
+}
+
+.spiral-gallery .cert-card .cert-num,
+.spiral-gallery .cert-card .cert-title,
+.spiral-gallery .cert-card .cert-desc,
+.spiral-gallery .cert-card .ability-text {
+  color: #ffffff;
+}
+
+.spiral-gallery .cert-card .cert-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.spiral-gallery .cert-card .cert-issuer,
+.spiral-gallery .cert-card .cert-details ul {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .spiral-gallery .cert-card .cert-title {
