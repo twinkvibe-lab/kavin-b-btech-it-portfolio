@@ -886,3 +886,26 @@ main, header, .floating-bar {
     max-width: 44vw;
   }
 }
+
+@media (max-width: 640px) {
+  .spiral-gallery {
+    min-height: 440px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .spiral-gallery .cert-card {
+    width: 225px;
+    padding: 12px;
+    gap: 5px;
+  }
+  .spiral-gallery .cert-card .cert-title {
+    font-size: 0.95rem;
+  }
+  .spiral-gallery .cert-card .cert-desc,
+  .spiral-gallery .cert-card .cert-details ul,
+  .spiral-gallery .cert-card .ability-text {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+}
