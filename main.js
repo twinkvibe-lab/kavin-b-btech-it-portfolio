@@ -224,33 +224,74 @@ if (contactForm && formStatus) {
   });
 }
 
-// 6. 3D Rolling Spiral Gallery for Certificates (Pauses & focuses on hover)
+// 6. 3D Rolling Spiral Gallery for Certificates (Drag, Hover Focus & Fullscreen Modal)
 const spiralGallery = document.querySelector('.spiral-gallery');
+const certModal = document.getElementById('cert-modal');
+const certModalBody = document.getElementById('cert-modal-body');
+const certModalClose = document.getElementById('cert-modal-close');
+
 if (spiralGallery) {
   const cards = Array.from(spiralGallery.querySelectorAll('.cert-card'));
-  let angle = 0;
+  let angleDeg = 0;
   let paused = false;
   let focusedIndex = -1;
+  let isDragging = false;
+  let startX = 0;
 
+  // Horizontal drag rotation
+  spiralGallery.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    startX = e.clientX;
+    angleDeg += dx * 0.35;
+  });
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  // Hover focus & click for full-screen preview
   cards.forEach((card, idx) => {
-    const focusCard = () => {
+    card.addEventListener('mouseenter', () => {
       paused = true;
       focusedIndex = idx;
-      cards.forEach((c) => c.classList.remove('is-focused'));
       card.classList.add('is-focused');
-    };
-    const unfocusCard = () => {
+    });
+    card.addEventListener('mouseleave', () => {
       paused = false;
       focusedIndex = -1;
       card.classList.remove('is-focused');
-    };
-    card.addEventListener('mouseenter', focusCard);
-    card.addEventListener('mouseleave', unfocusCard);
+    });
     card.addEventListener('click', () => {
-      if (focusedIndex === idx) unfocusCard();
-      else focusCard();
+      if (certModal && certModalBody) {
+        certModalBody.innerHTML = card.innerHTML;
+        certModal.classList.add('open');
+        certModal.setAttribute('aria-hidden', 'false');
+      }
     });
   });
+
+  if (certModalClose && certModal) {
+    certModalClose.addEventListener('click', () => {
+      certModal.classList.remove('open');
+      certModal.setAttribute('aria-hidden', 'true');
+    });
+    certModal.addEventListener('click', (e) => {
+      if (e.target === certModal) {
+        certModal.classList.remove('open');
+        certModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && certModal.classList.contains('open')) {
+        certModal.classList.remove('open');
+        certModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
 
   function animateSpiral() {
     requestAnimationFrame(animateSpiral);
@@ -268,15 +309,14 @@ if (spiralGallery) {
     }
 
     spiralGallery.style.display = 'block';
-    spiralGallery.style.minHeight = '560px';
+    spiralGallery.style.minHeight = '580px';
 
-    if (!paused) {
-      angle += 0.006;
+    if (!paused && !isDragging) {
+      angleDeg += 0.25;
     }
 
     const total = cards.length;
-    const radiusX = Math.min(window.innerWidth * 0.26, 340);
-    const radiusZ = 210;
+    const radiusZ = 280;
 
     cards.forEach((card, i) => {
       card.style.position = 'absolute';
@@ -284,21 +324,20 @@ if (spiralGallery) {
       card.style.left = '50%';
 
       if (i === focusedIndex) {
-        card.style.transform = 'translate(-50%, -50%) translate3d(0px, 0px, 260px) scale(1.06)';
+        card.style.transform = 'translate(-50%, -50%) translateZ(340px) scale(1.08)';
         card.style.opacity = '1';
         return;
       }
 
-      const theta = angle + (i * Math.PI * 2) / total;
-      const x = Math.sin(theta) * radiusX;
-      const z = Math.cos(theta) * radiusZ;
-      const y = Math.sin(theta * 2) * 32;
-      const scale = 0.72 + ((z + radiusZ) / (2 * radiusZ)) * 0.28;
-      const opacity = 0.45 + ((z + radiusZ) / (2 * radiusZ)) * 0.55;
+      const itemAngle = angleDeg + (i * 360) / total;
+      const rad = (itemAngle * Math.PI) / 180;
+      const depth = Math.cos(rad);
+      const yOffset = Math.sin(rad * 2) * 28;
+      const opacity = focusedIndex !== -1 ? 0.35 : 0.45 + ((depth + 1) / 2) * 0.55;
 
-      card.style.zIndex = String(Math.round(z + radiusZ));
+      card.style.zIndex = String(Math.round((depth + 1) * 15));
       card.style.opacity = opacity.toFixed(2);
-      card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      card.style.transform = `translate(-50%, -50%) translateY(${yOffset.toFixed(1)}px) rotateY(${itemAngle.toFixed(2)}deg) translateZ(${radiusZ}px)`;
     });
   }
   animateSpiral();

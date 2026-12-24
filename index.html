@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Scroll-Scrubbed Video Background -->
@@ -94,6 +94,7 @@
       </div>
 
       <div class="cert-grid spiral-gallery">
+        <div class="spiral-center-title">KAVIN B.</div>
         <!-- Certificate 01: Microsoft -->
         <article class="cert-card figma-box">
           <span class="cursor-pill pill-cyan">Cloud</span>
@@ -326,6 +327,7 @@
       </div>
 
       <div class="cert-grid spiral-gallery">
+        <div class="spiral-center-title">KAVIN B.</div>
         <div class="spider-card figma-box">
           <span class="cursor-pill pill-cyan">Live on GitHub Pages</span>
           <div class="cert-top">
@@ -407,7 +409,15 @@
     </div>
   </footer>
 
+  <!-- Full-Screen Certificate Preview Modal -->
+  <div id="cert-modal" class="cert-modal" aria-hidden="true">
+    <div class="cert-modal-content">
+      <button id="cert-modal-close" class="cert-modal-close" aria-label="Close preview">✕</button>
+      <div id="cert-modal-body"></div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>
