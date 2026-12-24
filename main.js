@@ -310,7 +310,7 @@ if (spiralGallery) {
     }
 
     const total = cards.length;
-    const radiusZ = window.innerWidth <= 640 ? 150 : window.innerWidth <= 960 ? 210 : 280;
+    const radiusZ = window.innerWidth <= 640 ? 180 : window.innerWidth <= 960 ? 260 : 380;
 
     cards.forEach((card, i) => {
       card.style.position = 'absolute';
