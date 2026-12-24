@@ -419,8 +419,7 @@ main, header, .floating-bar {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(350px, 76vw);
-  aspect-ratio: 1 / 1;
+  width: min(380px, 84vw);
   padding: 20px;
   gap: 8px;
   margin: 0;
