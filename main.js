@@ -1,3 +1,10 @@
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.addEventListener('load', () => {
+  if (!window.location.hash) window.scrollTo(0, 0);
+});
+
 // 1. Scroll-triggered Auto-Typing Effect
 const typeElements = document.querySelectorAll('[data-typewriter]');
 
